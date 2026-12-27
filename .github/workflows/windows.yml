@@ -1,0 +1,18 @@
+name: VST3 Windows
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build -A x64
+      - run: cmake --build build --config Release --target DMP_VST3 --parallel
+      - run: iscc Installer\DragonMamboPiano.iss
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DragonMamboPiano
+          path: |
+            build/DMP_artefacts/Release/VST3
+            Installer/Output
+            
